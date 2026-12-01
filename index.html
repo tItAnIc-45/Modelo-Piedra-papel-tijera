@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture AI | Detector de Gestos</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+    <main class="dashboard">
+
+        <header>
+            <div class="tag">LABORATORIO 07 · MACHINE LEARNING</div>
+            <h1>Gesture<span>AI</span></h1>
+            <p>Reconocimiento inteligente de gestos en tiempo real</p>
+        </header>
+
+        <div class="layout">
+
+            <section class="panel camera-panel">
+
+                <div class="panel-header">
+                    <h2>Cámara en tiempo real</h2>
+                    <span id="status" class="status">Inactiva</span>
+                </div>
+
+                <div id="webcam-container">
+                    <div id="placeholder">
+                        <span>📷</span>
+                        <p>Inicia la cámara para comenzar</p>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="start" onclick="iniciar()">
+                        Iniciar cámara
+                    </button>
+
+                    <button id="stop" onclick="detener()" disabled>
+                        Detener cámara
+                    </button>
+                </div>
+
+                <p id="message"></p>
+
+            </section>
+
+            <section class="results">
+
+                <div class="panel detection" id="detection">
+                    <small>GESTO DETECTADO</small>
+
+                    <div class="gesture">
+                        <div id="gesture-icon">👋</div>
+                        <div>
+                            <h2 id="gesture-name">En espera</h2>
+                            <p id="confidence">Sin predicciones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel probabilities">
+                    <h2>Probabilidades del modelo</h2>
+
+                    <div id="label-container"></div>
+                </div>
+
+                <div class="info">
+                    <div class="panel">
+                        <small>CLASES</small>
+                        <h3>03</h3>
+                    </div>
+
+                    <div class="panel">
+                        <small>MUESTRAS</small>
+                        <h3>180</h3>
+                    </div>
+
+                    <div class="panel">
+                        <small>ÉPOCAS</small>
+                        <h3>50</h3>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer>
+            <p>TensorFlow.js · Teachable Machine · Laboratorio 7</p>
+            <p>Procesamiento local de imágenes</p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
